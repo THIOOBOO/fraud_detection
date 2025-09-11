@@ -29,6 +29,41 @@ L’approche proposée vise à montrer comment la **data science** peut contribu
 
 ---
 
+### Description des variables de mon jeu de données
+
+Le dataset contient 6 000 lignes et 30 colonnes. Chaque ligne correspond à une déclaration d’importation. Voici la signification des principales colonnes :
+
+- reporter : Pays déclarant (ici : Sénégal).
+- partner : Pays partenaire (origine ou destination de la transaction).
+- flow : Sens du flux : 'Import' ou 'Export'.
+- year : Année de la transaction (ex. 2020).
+- month : Mois de la transaction (1–12).
+- customs_office : Bureau / poste de douane ayant enregistré la déclaration (ex. Port of Dakar).
+- mode_of_transport : Mode de transport (Sea, Air, Road).
+- hs_code : Code SH (4 chiffres) du produit.
+- hs_desc : Description textuelle simplifiée du produit (libellé SH).
+- netweight_kg : Poids net déclaré en kilogrammes.
+- qty : Quantité déclarée (nombre d'unités ou kg selon qty_unit).
+- qty_unit : Unité de la quantité (KG ou UN pour unité).
+- trade_value_usd : Valeur commerciale déclarée (en USD).
+- tariff_rate : Taux de droits appliqué (ad valorem) utilisé pour la simulation (ex. 0.10 = 10%).
+- computed_duties_usd : Droits calculés automatiquement à partir de la valeur et du taux (alias : duty_calculated).
+- declared_duties_usd : Droits effectivement déclarés par l’opérateur (alias : duty_declared).
+- declarant_id : Identifiant anonymisé de l’importateur/exportateur.
+- historical_company_risk : Score historique de risque de la société (0 = faible, 1 = élevé).
+- partner_risk : Score de risque associé au pays partenaire (0–1).
+- product_risk : Score de risque du produit (0–1), ex. cigarettes>médicaments.
+- route_risk : Score de risque lié au mode/route (0–1).
+- value_per_kg : Valeur par kilogramme : trade_value_usd / netweight_kg.
+- hs_price_ref_median : Référence médiane du prix par kg pour ce code HS (calculée sur le jeu de données).
+- price_deviation_pct : Écart relatif du prix par kg par rapport à la référence : (value_per_kg - hs_price_ref_median) / hs_price_ref_median.
+- duty_gap_usd : Différence en USD entre droits calculés et droits déclarés :computed_duties_usd - declared_duties_usd.
+- duty_gap_pct : Écart relatif des droits : duty_gap_usd / (computed_duties_usd + 1e-6) exprimé en fraction (ou %).
+- flag_undervaluation : Indicateur binaire (0/1) : 1 si la valeur/kg est significativement inférieure à la médiane HS (signal de sous-évaluation).
+- flag_duty_gap_high : Indicateur binaire (0/1) : 1 si l'écart de droits dépasse un seuil (par ex. 25%).
+- flag_high_risk_combo : Indicateur binaire (0/1) : 1 si combinaison partenaire & produit considérée à haut risque.
+- is_fraud : (0/1) simulé : 1 = transaction classée comme fraude selon règles métier simulées.
+
 ## 🛠️ Méthodologie
 
 ### 1. Collecte et simulation des données
